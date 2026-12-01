@@ -1,0 +1,2 @@
+import express from 'express'; import cors from 'cors'; import roomRoutes from './routes/roomRoutes.js';
+const app = express(); app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' })); app.use(express.json()); app.get('/api/health', (_, res) => res.json({ ok: true })); app.use('/api/rooms', roomRoutes); app.use((err, _, res, __) => res.status(400).json({ error: err.message || 'Something went wrong.' })); export default app;
